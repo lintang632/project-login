@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Form Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-login">      
+    <h2>Login</h2>
+        <form>
+            <div class="input-grup">
+                <input type="text" required>
+                <label>Username</label>
+            </div>
+            
+            <div id="input_password" class="input-grup">
+                <!-- tambahin id supaya bisa dipanggil di JS -->
+                <input id="password" type="password" required>
+                <label>Password</label>
+            </div>
+        
+            <div class="remember-forgot">
+                <!-- tambahin id di checkbox -->
+                <label><input id="showpassword" type="checkbox"> Show Password</label>
+                <a href="#">Forgot Password?</a>
+            </div>
+            
+            <button type="submit" class="login">Login</button>
+            <div class="register">
+                <a href="#">Dont you have an account? <b>register</b></a>
+            </div>
+        </form>
+    </div>
+
+    <!-- JavaScript-nya taruh di bawah body -->
+    <script>
+        // ambil elemen input password
+        const passwordInput = document.getElementById('password');
+
+        // ambil elemen checkbox "show password"
+        const showPasswordCheckbox = document.getElementById('showpassword');
+
+        // pasang event listener (kejadian saat checkbox dicentang atau dilepas)
+        showPasswordCheckbox.addEventListener('change', function() {
+            // "this.checked" akan bernilai true kalau checkbox dicentang
+            if (this.checked) {
+                // ubah input type jadi text → biar password kelihatan
+                passwordInput.type = 'text';
+            } else {
+                // ubah balik ke password → biar disembunyikan lagi
+                passwordInput.type = 'password';
+            }
+        });
+    </script>
+        
+</body>
+</html>
